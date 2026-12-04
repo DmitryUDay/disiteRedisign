@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    font-family: "Manrope", sans-serif;
+    overflow-x: hidden;
+}
+
+#decorateNONE{
+    text-decoration: none;
+    color: white;
+    display: inline-block;
+}
+
+.naviBar{
+    width: 100vw;
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 30px 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+
+}
+
+.disiteNavi{
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    text-decoration: none;
+}
+.disiteNavi img{
+    width: 50px;
+}
+.disiteNavi p{
+    font-size: 36px;
+    font-weight: 600;
+}
+
+.bnrr{
+    position: relative;
+    width: 100%;
+}
+
+.mainMenu a{
+    color: white;
+    font-size: 25px;
+    display: inline-block;
+    margin-right: 20px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btnS{
+    display: inline-block;
+    background-color: #19E2EA;
+    border-radius: 30px;
+    font-size: 20px;
+    padding: 5px 30px;
+    color: black;
+    text-decoration: none;
+    font-weight: 600;
+}

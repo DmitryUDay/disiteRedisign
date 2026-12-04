@@ -1,0 +1,637 @@
+/* ============================================================
+   ПЕРЕМЕННЫЕ И БАЗОВЫЕ НАСТРОЙКИ
+   ============================================================ */
+
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+/* ============================================================
+   КОНТЕЙНЕР И ЗАГОЛОВКИ
+   ============================================================ */
+
+.wrap {
+  max-width: auto;
+  margin: 0 auto;
+  padding: 30px 0;
+}
+
+
+/* ============================================================
+   СЦЕНА (STAGE) И СЦЕНЫ
+   ============================================================ */
+
+.stage {
+  position: relative;
+  height: 340px;
+  background: #041e35;
+  border: 1px solid #1d3438;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  padding: 22px;
+  display: flex;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .35s;
+}
+
+.scene.on {
+  visibility: visible;
+  opacity: 1;
+}
+
+.tag {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-size: 13px;
+  color: var(--mu);
+}
+
+/* ============================================================
+   КАРТОЧКИ (CARDS)
+   ============================================================ */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.card {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  background: #041e35;
+  border: 1px solid #1d3438;
+  border-radius: 14px;
+  padding: 14px 14px 16px;
+  position: relative;
+  overflow: hidden;
+  opacity: .6;
+  color: white;
+  transition: opacity .3s, border-color .3s, transform .3s;
+}
+
+.card:focus-visible {
+  outline: 2px solid #19E2EA;
+  outline-offset: 2px;
+}
+
+.card.on {
+  opacity: 1;
+  border-color: #19E2EA;
+  transform: translateY(-1px);
+}
+
+.card b {
+  display: block;
+  font: 600 15px Unbounded, Onest, sans-serif;
+  margin: 6px 0 4px;
+}
+
+.card span {
+  font-size: 13px;
+  color: var(--mu);
+  line-height: 1.35;
+  display: block;
+}
+
+.card .n {
+  font: 600 12px Onest, sans-serif;
+  color: #19E2EA;
+}
+
+/* Прогресс-бар карточки */
+.bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: transparent;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #19E2EA;
+}
+
+.card.on .bar i {
+  animation: fill 6s linear forwards;
+}
+
+.paused .card.on .bar i {
+  animation: none;
+  width: 100%;
+}
+
+@keyframes fill {
+  to { width: 100%; }
+}
+/* ============================================================
+   СЦЕНА: ЧАТ (CHAT)
+   ============================================================ */
+
+.chat {
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  max-width: 520px;
+  margin: 0 auto;
+  width: 100%;
+  
+}
+
+.msg {
+  max-width: 82%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 15px;
+  opacity: 0;
+}
+
+.me {
+  align-self: flex-end;
+  background: #002851;
+  border-bottom-right-radius: 4px;
+  color: white;
+}
+
+.us {
+  align-self: flex-start;
+  background: #19E2EA;
+  color: #04211f;
+  border-bottom-left-radius: 4px;
+  font-weight: 500;
+}
+
+.on .msg {
+  animation: pop .45s forwards;
+  animation-delay: calc(var(--d) * 1s);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Переключатель цветов */
+.sw {
+  display: flex;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.sw s {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: block;
+  border: 1px solid #fff3;
+}
+
+/* ============================================================
+   СЦЕНА: ДИЗАЙН (DESIGN)
+   ============================================================ */
+
+.dz {
+  gap: 18px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Wireframe */
+.wf {
+  width: min(380px, 70%);
+  display: grid;
+  gap: 8px;
+}
+
+.wf div {
+  border: 1.5px dashed #3b6468;
+  border-radius: 8px;
+  opacity: 0;
+}
+
+.on .wf div {
+  animation: drop .5s forwards, fillc .6s forwards;
+  animation-delay: calc(var(--d) * 1s), calc(var(--d) * 1s + 1.6s);
+}
+
+.wf .h { height: 22px; }
+.wf .hero { height: 80px; }
+
+.wf .r {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  border: 0;
+  opacity: 1;
+}
+
+.wf .r em {
+  height: 56px;
+  border: 1.5px dashed #3b6468;
+  border-radius: 8px;
+  opacity: 0;
+  display: block;
+}
+
+.on .wf .r em {
+  animation: drop .5s forwards, fillc .6s forwards;
+  animation-delay: calc(var(--d) * 1s), calc(var(--d) * 1s + 1.6s);
+}
+
+.wf .f { height: 16px; }
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fillc {
+  to {
+    background: rgba(45, 226, 208, .16);
+    border: 1.5px solid #19E2EA;
+  }
+}
+
+/* Палитра */
+.pal {
+  display: grid;
+  gap: 8px;
+}
+
+.pal u {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  opacity: 0;
+  display: block;
+}
+
+.on .pal u {
+  animation: pop .4s forwards;
+  animation-delay: calc(var(--d) * 1s);
+}
+
+/* ============================================================
+   СЦЕНА: КОД (CODE)
+   ============================================================ */
+
+.cd {
+  flex-direction: column;
+  justify-content: center;
+}
+
+.win {
+  background: #071012;
+  border: 1px solid #1d3438;
+  border-radius: 12px;
+  padding: 16px 18px;
+  font: 400 14px/1.75 ui-monospace, Menlo, Consolas, monospace;
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+  overflow-x: auto;
+}
+
+.win p {
+  margin: 0;
+  white-space: pre;
+  clip-path: inset(0 100% 0 0);
+}
+
+.on .win p {
+  animation: rev .5s steps(26) forwards;
+  animation-delay: calc(var(--i) * .5s);
+}
+
+@keyframes rev {
+  to { clip-path: inset(0 0 0 0); }
+}
+
+.k { color: #19E2EA; }
+.s { color: var(--w); }
+.c { color: #6b8f8c; }
+
+.cur {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  background: #19E2EA;
+  vertical-align: -2px;
+  animation: bl 1s steps(1) infinite;
+}
+
+@keyframes bl {
+  50% { opacity: 0; }
+}
+
+/* ============================================================
+   СЦЕНА: РЕЗУЛЬТАТ (RESULT)
+   ============================================================ */
+
+.rs {
+  align-items: center;
+  justify-content: center;
+}
+
+.br {
+  width: min(560px, 100%);
+  background: #071012;
+  border: 1px solid #1d3438;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.br .top {
+  display: flex;
+  gap: 6px;
+  padding: 9px 12px;
+  border-bottom: 1px solid #1d3438;
+}
+
+.br .top s {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #2a4a4d;
+  display: block;
+}
+
+.pg {
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 14px;
+  align-items: center;
+  perspective: 500px;
+}
+
+.pg h3 {
+  font: 600 20px/1.2 Unbounded, Onest, sans-serif;
+  margin: 0 0 8px;
+}
+
+.pg p {
+  margin: 0 0 10px;
+  color: var(--mu);
+  font-size: 13px;
+}
+
+.bt {
+  display: inline-block;
+  background: #19E2EA;
+  color: #04211f;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 7px 14px;
+  border-radius: 8px;
+}
+
+/* 3D-куб */
+.cube {
+  width: 80px;
+  height: 80px;
+  position: relative;
+  transform-style: preserve-3d;
+  margin: 0 auto;
+  animation: spin 7s linear infinite;
+}
+
+.cube i {
+  position: absolute;
+  inset: 0;
+  border: 2px solid #19E2EA;
+  background: rgba(45, 226, 208, .13);
+  display: block;
+}
+
+.cube i:nth-child(1) { transform: translateZ(40px); }
+.cube i:nth-child(2) { transform: rotateY(90deg) translateZ(40px); }
+.cube i:nth-child(3) { transform: rotateY(180deg) translateZ(40px); }
+.cube i:nth-child(4) { transform: rotateY(-90deg) translateZ(40px); }
+.cube i:nth-child(5) { transform: rotateX(90deg) translateZ(40px); }
+.cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(40px); }
+
+@keyframes spin {
+  from { transform: rotateX(-20deg) rotateY(0); }
+  to   { transform: rotateX(-20deg) rotateY(360deg); }
+}
+
+/* Чек-лист */
+.chk {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 0 18px 16px;
+}
+
+.chk span {
+  font-size: 12.5px;
+  border: 1px solid #19E2EA;
+  color: #19E2EA;
+  border-radius: 999px;
+  padding: 3px 11px;
+  opacity: 0;
+}
+
+.on .chk span {
+  animation: pop .4s forwards;
+  animation-delay: calc(var(--d) * 1s);
+}
+
+.rs .br { opacity: 0; }
+
+.on.rs .br {
+  animation: pop .6s forwards;
+}
+
+/* ============================================================
+   СЦЕНА: ЗАПУСК (LAUNCH)
+   ============================================================ */
+
+.ln {
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  max-width: 520px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.url {
+  background: #071012;
+  border: 1px solid #1d3438;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 15px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.url span {
+  clip-path: inset(0 100% 0 0);
+}
+
+.on .url span {
+  animation: rev 1.2s steps(17) .3s forwards;
+}
+
+/* Прогресс-бар */
+.pb {
+  height: 8px;
+  background: #0b1b1d;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.pb i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #19E2EA;
+  border-radius: 99px;
+}
+
+.on .pb i {
+  animation: fill 2.4s ease-in-out 1.6s forwards;
+}
+
+/* Чек-лист */
+.ck {
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  overflow-y: hidden;
+}
+
+.ck div {
+  opacity: 0;
+  display: flex;
+  gap: 10px;
+}
+
+.ck b {
+  color: #19E2EA;
+}
+
+.on .ck div {
+  animation: pop .4s forwards;
+  animation-delay: calc(var(--d) * 1s);
+}
+
+/* Live-бейдж */
+.live {
+  align-self: flex-start;
+  background: #19E2EA;
+  color: #04211f;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 999px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  opacity: 0;
+}
+
+.live s {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #04211f;
+  display: block;
+  animation: pu 1.2s infinite;
+}
+
+.on .live {
+  animation: pop .5s 4.3s forwards;
+}
+
+@keyframes pu {
+  50% {
+    transform: scale(1.6);
+    opacity: .4;
+  }
+}
+
+/* ============================================================
+   АДАПТИВНОСТЬ
+   ============================================================ */
+
+@media (max-width: 760px) {
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 12px;
+    align-items: center;
+    padding: 11px 14px 14px;
+  }
+
+  .card .n { grid-row: span 2; }
+  .card b { margin: 0; }
+
+  .stage { height: 380px; }
+
+  .pg { grid-template-columns: 1fr; }
+  .cube { width: 60px; height: 60px; }
+  .cube i:nth-child(n) { --z: 30px; }
+
+  .dz { gap: 10px; }
+  .wf { width: 72%; }
+}
+
+/* ============================================================
+   ДОСТУПНОСТЬ: УМЕНЬШЕННОЕ ДВИЖЕНИЕ
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: .01s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* ============================================================
+   ВСПОМОГАТЕЛЬНЫЕ КЛАССЫ
+   ============================================================ */
+
+.eeee {
+	color: #19E2EA;
+}

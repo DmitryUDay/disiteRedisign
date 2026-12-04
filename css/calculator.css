@@ -1,0 +1,149 @@
+
+
+.calculator h2{
+    color: white;
+    margin: 20px 0;
+}
+.calculator {
+    width: 100%;
+    max-width: 800px;
+    background: linear-gradient(180.8deg, #001B32 24.34%, #19E2EA 383.66%);
+
+    border-radius: 20px;
+    padding: 30px;
+    border: 1px solid #1e3a5f;
+}
+
+h2:first-child {
+    margin-top: 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px;
+}
+
+.card {
+    background-color: #0b182c;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+
+}
+.card {
+    animation-timing-function: ease-out;
+    animation-duration: 300ms;
+
+
+}
+
+.card:hover {
+    border-color: #00d2ff;
+}
+
+.card.active {
+    border-color: #00d2ff;
+    box-shadow: 0 0 0 1px #00d2ff inset;
+    background-color: #132a4d;
+
+}
+
+.card-title {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 4px;
+    color: #ffffff;
+}
+
+.card-desc {
+    font-size: 12px;
+    color: #8892b0;
+    margin-bottom: 10px;
+    line-height: 1.3;
+}
+
+.card-price {
+    font-size: 14px;
+    font-weight: bold;
+    color: #00d2ff;
+}
+
+.total-box {
+    margin-top: 30px;
+    background-color: #0a1526;
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.total-info span {
+    font-size: 14px;
+    color: #8892b0;
+}
+
+.price {
+    font-size: 32px;
+    font-weight: bold;
+    color: #00d2ff;
+    margin-top: 5px;
+    align-items: center;
+}
+
+#cena{
+    color: #00d2ff;
+    font-size: 32px;
+    font-weight: bold;
+    margin-top: 5px;
+    align-items: center;
+}
+
+
+
+.priceBrother{
+    align-items: center;
+    display: flex;
+    gap: 5px;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+}
+
+#btsCalc {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+#btsCalc:hover {
+    opacity: 0.9;
+}
+
+.btn-telegram {
+    background-color: #00d2ff;
+    color: #000;
+}
+
+.btn-call {
+    background-color: #1e3a5f;
+    color: #fff;
+}
+
+@media (max-width: 600px) {
+    .total-box {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
