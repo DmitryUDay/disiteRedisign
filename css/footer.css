@@ -1,0 +1,163 @@
+.footer a{
+  display: block;
+  margin: 5px 0;
+  text-decoration: none;
+  transition: all 0.4s;
+  text-decoration: none;
+  color: #30ACEB;
+  cursor: pointer;
+}
+
+.selfsCOOCK a:hover:not(.btn a){
+	transform: translateX(6px);
+	color: #30ACEB;
+}
+
+footer{
+  padding: 40px;
+  background-color: white;
+  font-weight: 700;
+  font-size: 20px;
+  border-top-left-radius: 50px;
+  border-top-right-radius: 50px;
+}
+
+.selfsCOOCK{
+  flex-wrap: wrap;
+  display: flex;
+  gap: 30px;
+  width: 70%;
+}
+
+.footerLojka{
+  background-color: #001B32;
+
+}
+
+
+.blockCOOK{
+  justify-content: center;
+  width: 23%;
+}
+
+.blockCOOK a{
+  color: #001B32;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.blockCOOK h2{
+  color: gray;
+  font-size: 25px;
+  padding-bottom: 20px;
+}
+
+.telephonia a{
+	color: black;
+	font-size: 25px;
+	text-decoration: underline;
+}
+
+.telephonia a:hover{
+	color: #30ACEB;
+}
+
+.footer{
+  display: flex;
+  justify-content: space-between;
+}
+
+
+
+
+.sas{
+	width: 30%;
+}
+
+
+.bp{
+  background-color: #464d5f;
+  padding: 20px;
+  border-radius: 20px;
+}
+
+
+.btn a{
+  width: 33%;
+  height: auto;
+  padding: 10px 0;
+  border-radius: 20px;
+  background-color: #464d5f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease;
+}
+
+.btn a img {
+  width: 35px;
+  transition: filter 0.3s ease;
+}
+
+
+.btn .red:hover {
+  background: red;
+}
+
+.btn .black:hover {
+  background: rgb(0, 0, 0);
+}
+
+.btn .blue:hover {
+  background: #5279A6;
+}
+
+.btn .blueW:hover {
+  background: #30ACEB;
+}
+
+.btn .green:hover {
+  background: #38D956;
+}
+
+.btn img{
+	filter: invert(1) brightness(2);
+}
+
+/* .btn a:hover img {
+  filter: invert(0) brightness(2);
+} */
+
+
+.bottomByDeveloop p{
+	color: black;
+}
+.bottomByDeveloop a{
+	color: black;
+	text-decoration: underline;
+}
+
+.bottomByDeveloop{
+	color: black;
+	display: flex;
+	justify-content: space-between;
+}
+
+
+
+
+@media (max-width: 768px) {
+
+.footer{
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .sas{
+    justify-content: center;
+  }
+
+  footer{
+    padding: 5px;
+  }
+
+}

@@ -7,7 +7,7 @@
 .calculator {
     width: 100%;
     max-width: 800px;
-    background: linear-gradient(180.8deg, #001B32 24.34%, #19E2EA 383.66%);
+    background: linear-gradient(180.8deg, #001B32 10%, #19E2EA 383%);
 
     border-radius: 20px;
     padding: 30px;
@@ -24,19 +24,30 @@ h2:first-child {
     gap: 15px;
 }
 
+#extras, #base-types{
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    height: 300px;
+}
+
 .card {
+    width: 40%;
     background-color: #0b182c;
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 16px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-
-}
-.card {
     animation-timing-function: ease-out;
     animation-duration: 300ms;
-
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 10px;
 
 }
 
@@ -53,6 +64,7 @@ h2:first-child {
 
 .card-title {
     font-weight: 600;
+    width: 70%;
     font-size: 16px;
     margin-bottom: 4px;
     color: #ffffff;

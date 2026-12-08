@@ -72,7 +72,7 @@
   margin-top: 14px;
 }
 
-.card {
+.btnsas {
   all: unset;
   box-sizing: border-box;
   cursor: pointer;
@@ -87,31 +87,31 @@
   transition: opacity .3s, border-color .3s, transform .3s;
 }
 
-.card:focus-visible {
+.btnsas:focus-visible {
   outline: 2px solid #19E2EA;
   outline-offset: 2px;
 }
 
-.card.on {
+.btnsas.on {
   opacity: 1;
   border-color: #19E2EA;
   transform: translateY(-1px);
 }
 
-.card b {
+.btnsas b {
   display: block;
   font: 600 15px Unbounded, Onest, sans-serif;
   margin: 6px 0 4px;
 }
 
-.card span {
+.btnsas span {
   font-size: 13px;
   color: var(--mu);
   line-height: 1.35;
   display: block;
 }
 
-.card .n {
+.btnsas .n {
   font: 600 12px Onest, sans-serif;
   color: #19E2EA;
 }
@@ -133,11 +133,11 @@
   background: #19E2EA;
 }
 
-.card.on .bar i {
+.btnsas.on .bar i {
   animation: fill 6s linear forwards;
 }
 
-.paused .card.on .bar i {
+.paused .btnsas.on .bar i {
   animation: none;
   width: 100%;
 }
@@ -596,7 +596,7 @@
     gap: 8px;
   }
 
-  .card {
+  .btnsas {
     display: grid;
     grid-template-columns: auto 1fr;
     column-gap: 12px;
@@ -604,8 +604,8 @@
     padding: 11px 14px 14px;
   }
 
-  .card .n { grid-row: span 2; }
-  .card b { margin: 0; }
+  .btnsas .n { grid-row: span 2; }
+  .btnsas b { margin: 0; }
 
   .stage { height: 380px; }
 

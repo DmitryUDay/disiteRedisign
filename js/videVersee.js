@@ -1,6 +1,6 @@
 (function(){
 var sc=[].slice.call(document.querySelectorAll('.scene')),
-    cd=[].slice.call(document.querySelectorAll('.card')),
+    cd=[].slice.call(document.querySelectorAll('.btnsas')),
     tag=document.getElementById('tag'),
     pp=document.getElementById('pp'),
     cur=-1,

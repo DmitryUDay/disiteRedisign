@@ -7,22 +7,63 @@
     overflow-x: hidden;
 }
 
+
+.mediaBanner{
+    display: flex;
+
+    /* display: flex; */
+    /* ДЛЯ РЕКЛАМЫ */
+
+    background-color: #002d5e;
+    width: 100%;
+    justify-content: center;
+    z-index: 100;
+}
+
+.mediaBanner img{
+    width: 40px;
+    height: 40px;
+}
+
+.mediaBanner p{
+    font-size: 20px;
+    color: white;
+    padding: 10px;
+}
+
+
+
 #decorateNONE{
     text-decoration: none;
     color: white;
     display: inline-block;
 }
 
-.naviBar{
-    width: 100vw;
-    position: absolute;
+
+.toptapNavi{
+    position: fixed;
     top: 0;
-    left: 0;
+    left: 50%;
+    z-index: 1001;
+    transform: translate(-50%);
+    width: 100%;
+}
+
+.naviBar{
+    background-color: #0018308f;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 100;
+    width: 95%;
+    top: 0;
+    left: 50%;
     padding: 30px 100px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     box-sizing: border-box;
+    margin: 50px 20px;
+    border-radius: 20px;
 
 }
 
@@ -63,4 +104,33 @@
     color: black;
     text-decoration: none;
     font-weight: 600;
+}
+
+
+
+
+
+::-webkit-scrollbar {
+  width: 10px;               /* ширина вертикального */
+  height: 10px;              /* высота горизонтального */
+}
+
+::-webkit-scrollbar-track {
+  background: #1e1e2e;       /* фон дорожки */
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #7c3aed, #ec4899);
+  border-radius: 10px;
+  border: 2px solid #1e1e2e; /* отступ внутри */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #9333ea, #f43f5e);
+}
+
+/* Для Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #19E2EA #002d5e;
 }

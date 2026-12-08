@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
 body{
     background-color: white;
 }
@@ -62,40 +63,11 @@ body{
     color: white;
 }
 
-.btns{
-    display: flex;
-    flex-direction: column;
-}
 
-.button1Content{
-    margin-top: 80px;
-    font-size: 25px;
-    font-weight: 600;
-    color: #00162B;
-    border-radius: 30px;
-    padding: 10px 60px;
-    background-color: #19E2EA;
-    box-shadow: 0px 4px 4px 0px #FFFFFF7A inset;
-    box-shadow: 0px 4px 4px 2px #00000040;
-    border: none;
-    
-}
 
-.button2Content{
-    margin-top: 43px;
-    font-size: 25px;
-    font-weight: 600;
-    color: white;
-    border-radius: 30px;
-    padding: 10px 60px;
-    background-color: #19E2EA3D;
-    box-shadow: 0px 4px 4px 2px #00000040;
-    box-shadow: 0px 4px 4px 0px #FFFFFF40 inset;
-    border: none;
-}
 
 .primuch{
-    margin-top: 130px;
+    margin-top: 80px;
     display: flex;
     justify-content: center;
     gap: 100px;
@@ -113,13 +85,16 @@ body{
     font-weight: 600;
 }
 
-#bnrContainer {
+.imageContainerBanner {
     width: 100%;
-    min-height: 1000px;
     position: relative;
-    background-image: url('../mamka/bnr.png');
-    background-size: cover;
-    background-position: center;
+    overflow: hidden;
+}
+
+
+.bannerImage{
+    width: 100%;
+    height: 100vh;
 }
 
 .usProject{
@@ -146,9 +121,12 @@ body{
 }
 
 .allProj{
-    color: black;
+    color: #001B32;
     font-size: 25px;
     font-weight: 500;
+    display: flex;
+    gap: 5px;
+    align-items: center;
 }
 
 
@@ -236,10 +214,10 @@ body{
 
 .cardsLine{
     margin-top: 40px;
+    gap: 50px;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 80px;
 }
 
 .haFlex{
@@ -327,7 +305,7 @@ body{
 
 .uslug{
     background: linear-gradient(0.74deg, #00162A -2.68%, #002445 78.71%);
-    padding: 50px 150px;
+    padding: 50px 50px;
 }
 
 .flexer{
@@ -342,16 +320,15 @@ body{
     font-size: 20px;
 }
 
-.botBottom{
+
+
+
+/* CARD USLUG */
+
+.cardan{
     background-color: #00172B;
-    border-bottom-left-radius: 20px; 
-    border-bottom-right-radius: 20px;
-    padding: 25px;
-
-}
-
-.echCard{
     width: 30%;
+    color: white;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.25);
@@ -359,16 +336,47 @@ body{
     border-radius: 20px;
 }
 
-.imaginazer{
-    display: block;
-    margin: 0 auto;
-    max-width: 100%;
-    height: auto;
+.cardanContainerImg{
+    width: 100%;
+    background-color: #002241;
+    text-align: center;
+}
 
+.cardanImaga{
+    width: 70%;
+}
+
+.cardanTxtContent{
+    padding: 15px 0;
+    padding-left: 40px;
+    padding-right: 20px;
+    
+}
+
+.cardanGlav{
+    font-size: 25px;
+    font-weight: 800;
+    color: white
+}
+
+.cardanDescry{
+    margin: 30px 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.cardanPricerAndSrok{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 
-.srok{
+.cardanPrice{
+    color: #19E2EA;
+}
+
+.cardanSrok{
     width: fit-content;
     padding: 5px 20px;
     backdrop-filter: blur(12px);
@@ -379,35 +387,81 @@ body{
     color: white;
 }
 
-
-.echGlav{
-    font-weight: 800;
-    font-size: 24px;
-    color: white;
+.cardanHref{
+    text-decoration: none;
+    display: inline-flex;
+    width: fit-content;
 }
 
-.echDescry{
-    padding-top: 30px;
-    font-size: 16px;
-    font-weight: 600;
-    color: white;
-}
-
-.cardsUSLUG{
+.cardanFlexers{
     display: flex;
-    justify-content: center;
+    width: 100%;
     gap: 30px;
-    padding-top: 50px;
+    flex-wrap: wrap;
+    margin-top: 50px;
+    justify-content: center;
 }
 
-.haha2{
-    font-size: 32px;
+.cardanHoverageSelfer{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+}
+
+
+.cardanColorPlay {
+    color: white;
+    display: inline-block;          /* важно для transform на svg */
+    transform-origin: center center; /* вращение вокруг центра */
+    transform: rotate(0deg);         /* базовое состояние */
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.cardanHoverageSelfer:hover .cardanColorPlay {
+    color: #19E2EA;
+    transform: rotate(-50deg);
+}
+
+.cardanSelfer{
+    text-decoration: none;
+}
+
+#oldPrice{
+    font-size: 20px;
+    position: relative;       /* нужно для ::after */
+  display: inline-block;
+  color: #999;
+  font-size: 18px;
+}
+
+#oldPrice::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -4px;
+  right: -4px;              /* выходим чуть за края текста */
+  height: 2px;              /* толщина штриха */
+  background: #e74c3c;      /* цвет штриха */
+  transform: translateY(-50%) rotate(-7deg);
+  transform-origin: center;
+  border-radius: 2px;
+}
+
+.skidka{
+    color: #e74c3c;
     font-weight: 700;
 }
-.pipi2{
-    font-size: 50px;
-    font-weight: 700;
+
+
+.cardanSkidochka{
+    display: flex;
+    gap: 10px;
+    align-items: center;
 }
+
+
+/* CARD USLUG */
 
 
 .zvonok{
@@ -434,20 +488,12 @@ body{
     color: white;
 }
 
-.btns {
-    display: flex;
-    flex-direction: row;   /* по умолчанию и так row, можно не писать */
-    gap: 16px;
-    align-items: center;
-}
 
 .btns{
-    margin-top: 70px;
     display: flex;
     gap: 20px;
-    flex-direction: row;   /* по умолчанию и так row, можно не писать */
-    gap: 16px;
     align-items: center;
+    margin-top: 50px;
 }
 
 .btns a{
@@ -457,7 +503,32 @@ body{
     text-decoration: none;
     font-size: 25px;
     font-weight: 600;
-    padding: 5px 40px;
+    padding: 10px 40px;
+}
+
+.button1Content{
+    font-size: 25px;
+    font-weight: 600;
+    color: #00162B;
+    border-radius: 30px;
+    padding: 10px 60px;
+    background-color: #19E2EA;
+    box-shadow: 0px 4px 4px 0px #FFFFFF7A inset;
+    box-shadow: 0px 4px 4px 2px #00000040;
+    border: none;
+    
+}
+
+.button2Content{
+    font-size: 25px;
+    font-weight: 600;
+    color: white;
+    border-radius: 30px;
+    padding: 10px 60px;
+    background-color: #19E2EA3D;
+    box-shadow: 0px 4px 4px 2px #00000040;
+    box-shadow: 0px 4px 4px 0px #FFFFFF40 inset;
+    border: none;
 }
 
 .btnSujProject{
@@ -514,6 +585,11 @@ body{
     background-color: #001B32;
 }
 
+.aboutStudios{
+    height: 100%;
+    overflow: hidden;
+}
+
 .imageContentAbout{
     width: 50%;
 }
@@ -554,7 +630,22 @@ body{
 
 
 /* CARD ABOUT WEEE */
-.aboutStudios h2{
+.selfAbout{
+    color: #AFAFAF;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: fit-content;
+    margin-top: 30px;
+}
+
+.selfAbout img{
+    width: 20px;
+    height: 20px;
+}
+
+.abatash{
     font-size: 35px;
     font-weight: 700;
     color: #19E2EA;
@@ -635,6 +726,12 @@ body{
 
 /* VOPROSIKI */
 
+.faQ{
+    color: white;
+    font-size: 35px;
+    font-weight: 700;
+}
+
 .txtVoprCard{
     color: white;
 }
@@ -642,6 +739,7 @@ body{
 .vopr{
     display: flex;
     align-items: center;
+    margin-bottom: 20px;
 }
 
 .voprContent{
@@ -662,7 +760,12 @@ body{
 }
 
 .GoBlog{
-    background-color: red;
-    
+    background-color: #19E2EA;
+    border-radius: 30px;
+    padding: 10px 30px;
+    color: black;
+    font-size: 20px;
+    font-weight: 600;
+    text-decoration: none;
 }
 /* VOPROSIKI */
