@@ -6,16 +6,16 @@
     <title>Document</title>
     <link rel="stylesheet" href="css/navi.css">
     <link rel="stylesheet" href="css/interactiveMenu.css">
-    <link rel="stylesheet" href="css/calculator.css">
     <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/calculator.css">
     <link rel="stylesheet" href="css/footer.css">
 </head>
 <body>
-    <div class="mediaBanner">
+    <!-- <div class="mediaBanner">
         <img src="mamka/icons/giftBox.webp" alt="">
         <p>Новогодние скидки 20%</p>
-    </div>
-    <div class="toptapNavi">
+    </div> -->
+    <div class="toptapNavi" id="pcNavi">
         <div class="naviBar">
             <a href="" id="decorateNONE">
                 <div class="disiteNavi">
@@ -33,13 +33,33 @@
             <a href="" class="btnS">Обсудить проект</a>
         </div>
     </div>
+    <div class="toptapNavi" id="mobileNavi">
+        <div class="naviBar">
+            <p class="logoSlogan">Disite</p>
+            <button class="burger" id="burger">
+                <span></span><span></span>
+            </button>
+        </div>
+    </div>
+
+
+    <nav class="menu" id="menu">
+        <a href="#">Главная</a>
+        <a href="#">О нас</a>
+        <a href="#">Услуги</a>
+        <a href="#">Контакты</a>
+    </nav>
+
+
+    <div class="overlay" id="overlay"></div> <!-- Затемнение для телефона бургера -->
+
     
     <div class="imageContainerBanner">
-        <img src="mamka/bnr.png" alt="" class="bannerImage">
+        <img src="mamka/bnr.webp" alt="" class="imageContainerBanner">
         <div class="contentBanr">
             <div class="bannerContent">
                 <div class="leftContent">
-                    <p class="content1">Digital studio  -  Дизайн  и  разарботка</p>
+                    <p class="content1">Digital studio  -  Дизайн  и  разработка</p>
                     <h2 class="content2">Сайты, которые</h2>
                     <h2 class="content3">привлекают  клиентов.</h2>
                     <p class="content4">Переносим ваш бизнес в интернет: с современным дизайном и технологиями, которые работают на вас.</p>
@@ -54,15 +74,15 @@
             </div>
             <div class="primuch">
                 <div class="prim">
-                    <img src="mamka/icons/pencil.png" alt="">
+                    <img src="mamka/icons/pencil.webp" alt="">
                     <p>Дизайн под задачу</p>
                 </div>
                 <div class="prim">
-                    <img src="mamka/icons/code.png" alt="">
+                    <img src="mamka/icons/code.webp" alt="">
                     <p>Чистый код</p>
                 </div>
                 <div class="prim">
-                    <img src="mamka/icons/safety.png" alt="">
+                    <img src="mamka/icons/safety.webp" alt="">
                     <p>Поддержка после запуска</p>
                 </div>
             </div>
@@ -76,16 +96,16 @@
         <h2 class="portfolio">ПОРТФОЛИО</h2>
         <div class="allProjectFlex">
             <h2 class="newsProject">Свежие проекты</h2>
-            <a href="" class="allProj">
+            <a href="" class="allProj" id="hide">
                 <p>Все проекты</p>
-                <img src="mamka/blueSelfStrela.png" alt="">
+                <img src="mamka/blueSelfStrela.webp" alt="">
             </a>
         </div>
 
 
         <div class="cardsLine">
             <div class="clark">
-                <img src="mamka/myProject/1.png" alt="" class="tabletkaBlat">
+                    <img src="mamka/myProject/1.webp" alt="" class="tabletkaBlat">
                 <div class="cardTop">
                 </div>
                 <div class="cardBottom">
@@ -98,7 +118,7 @@
                 </div>
             </div>
             <div class="clark">
-                <img src="mamka/myProject/2.png" alt="" class="tabletkaBlat">
+                <img src="mamka/myProject/2.webp" alt="" class="tabletkaBlat">
                 <div class="cardTop">
                 </div>
                 <div class="cardBottom">
@@ -111,7 +131,7 @@
                 </div>
             </div>
             <div class="clark">
-                <img src="mamka/myProject/3.png" alt="" class="tabletkaBlat">
+                <img src="mamka/myProject/3.webp" alt="" class="tabletkaBlat">
                 <div class="cardTop">
                 </div>
                 <div class="cardBottom">
@@ -124,7 +144,7 @@
                 </div>
             </div>
             <div class="clark">
-                <img src="mamka/myProject/4.png" alt="" class="tabletkaBlat">
+                <img src="mamka/myProject/4.webp" alt="" class="tabletkaBlat">
                 <div class="cardTop">
                 </div>
                 <div class="cardBottom">
@@ -132,10 +152,16 @@
                         <div class="typeSites">Лендинг</div>
                         <div class="typeSites">Онлайн-репетитор</div>
                     </div>
-                    <h2 class="zaglavCard">Сайт онлайн-репетитора по руссокму языку</h2>
+                    <h2 class="zaglavCard">Сайт онлайн-репетитора по русскому языку</h2>
                     <p class="textCard">Разработали современный сайт для онлайн-репетитора по русскому языку. Продумали структуру и дизайн, чтобы представить услуги преподавателя, рассказать о формате занятий и привлечь новых учеников.</p>
                 </div>
             </div>
+            <a href="" class="allProj" id="onlyPhone">
+                <div style="display: flex; gap: 5px; align-items: center;">
+                    <p>Все проекты</p>
+                    <img src="mamka/blueSelfStrela.webp" alt="" width="20px" height="20px">
+                </div>
+            </a>
         </div>
 
         <h2 class="portfolio" style="margin-top: 100px;">ПРОЦЕСС</h2>
@@ -221,126 +247,140 @@
             <h2 id="twoTXT">вашего бизнеса</h2>
         </div>
 
+        <div class="digitalResh">
+            <h2 id="onlyPhone" style="color: white;">Digital-решения для</h2>
+            <h2 id="onlyPhone" style="color: #19E2EA;">вашего бизнеса</h2>
+        </div>
+
 
         <div class="cardanFlexers">
-            <div class="cardan">
-                <div class="cardanContainerImg"><img src="mamka/uslug/landing.png" alt="" class="cardanImaga"></div>
-                <div class="cardanTxtContent">
-                    <a href="" class="cardanSelfer">
-                        <div class="cardanHoverageSelfer">
-                            <h2 class="cardanGlav">Лендинг</h2>
-                            <svg width="29" height="29" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg" class="cardanColorPlay">
-                                <path d="M18.3734 14.1334L12.7201 8.48005L12.7201 19.7868L18.3734 14.1334ZM28.2668 14.1334C28.2668 16.0885 27.8956 17.9259 27.1531 19.6455C26.4107 21.365 25.4039 22.8608 24.1328 24.1328C22.8618 25.4048 21.366 26.4116 19.6455 27.1531C17.9249 27.8947 16.0876 28.2659 14.1334 28.2668C12.1792 28.2678 10.3419 27.8965 8.62139 27.1531C6.90088 26.4097 5.40509 25.4029 4.13403 24.1328C2.86296 22.8627 1.85619 21.3669 1.11371 19.6455C0.371238 17.924 0 16.0867 0 14.1334C0 12.1802 0.371238 10.3428 1.11371 8.62139C1.85619 6.89994 2.86296 5.40415 4.13403 4.13402C5.40509 2.8639 6.90088 1.85666 8.62139 1.1123C10.3419 0.367939 12.1792 -0.0028286 14.1334 -1.90735e-06C16.0876 0.00282478 17.9249 0.374063 19.6455 1.11371C21.366 1.85336 22.8618 2.86013 24.1328 4.13402C25.4039 5.40792 26.4111 6.90371 27.1545 8.62139C27.898 10.3391 28.2687 12.1764 28.2668 14.1334ZM25.4402 14.1334C25.4402 10.977 24.3448 8.30339 22.1541 6.11271C19.9635 3.92202 17.2899 2.82668 14.1334 2.82668C10.977 2.82668 8.30339 3.92202 6.11271 6.11271C3.92202 8.30339 2.82668 10.977 2.82668 14.1334C2.82668 17.2899 3.92202 19.9635 6.11271 22.1541C8.30339 24.3448 10.977 25.4402 14.1334 25.4402C17.2899 25.4402 19.9635 24.3448 22.1541 22.1541C24.3448 19.9635 25.4402 17.2899 25.4402 14.1334Z" fill="currentColor"/>
-                            </svg>
-                        </div>
-                    </a>
-                    <p class="cardanDescry">Одностраничный сайт для быстрых продаж «здесь и сейчас» без лишней информации. Только фокус на покупку или заявку.</p>
-                    <div class="cardanPricerAndSrok">
-                        <div>
-                            <div class="cardanSkidochka">
-                                <h2 class="cardanPrice" id="oldPrice"> от 10 000₽</h2>
-                                <p class="skidka">-20%</p>
+            <a href="" class="cardanCardSelfs">
+                <div class="cardan">
+                    <div class="cardanContainerImg"><img src="mamka/uslug/landing.webp" alt="" class="cardanImaga"></div>
+                    <div class="cardanTxtContent">
+                        <div href="" class="cardanSelfer">
+                            <div class="cardanHoverageSelfer">
+                                <h2 class="cardanGlav">Лендинг</h2>
+                                <svg width="29" height="29" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg" class="cardanColorPlay">
+                                    <path d="M18.3734 14.1334L12.7201 8.48005L12.7201 19.7868L18.3734 14.1334ZM28.2668 14.1334C28.2668 16.0885 27.8956 17.9259 27.1531 19.6455C26.4107 21.365 25.4039 22.8608 24.1328 24.1328C22.8618 25.4048 21.366 26.4116 19.6455 27.1531C17.9249 27.8947 16.0876 28.2659 14.1334 28.2668C12.1792 28.2678 10.3419 27.8965 8.62139 27.1531C6.90088 26.4097 5.40509 25.4029 4.13403 24.1328C2.86296 22.8627 1.85619 21.3669 1.11371 19.6455C0.371238 17.924 0 16.0867 0 14.1334C0 12.1802 0.371238 10.3428 1.11371 8.62139C1.85619 6.89994 2.86296 5.40415 4.13403 4.13402C5.40509 2.8639 6.90088 1.85666 8.62139 1.1123C10.3419 0.367939 12.1792 -0.0028286 14.1334 -1.90735e-06C16.0876 0.00282478 17.9249 0.374063 19.6455 1.11371C21.366 1.85336 22.8618 2.86013 24.1328 4.13402C25.4039 5.40792 26.4111 6.90371 27.1545 8.62139C27.898 10.3391 28.2687 12.1764 28.2668 14.1334ZM25.4402 14.1334C25.4402 10.977 24.3448 8.30339 22.1541 6.11271C19.9635 3.92202 17.2899 2.82668 14.1334 2.82668C10.977 2.82668 8.30339 3.92202 6.11271 6.11271C3.92202 8.30339 2.82668 10.977 2.82668 14.1334C2.82668 17.2899 3.92202 19.9635 6.11271 22.1541C8.30339 24.3448 10.977 25.4402 14.1334 25.4402C17.2899 25.4402 19.9635 24.3448 22.1541 22.1541C24.3448 19.9635 25.4402 17.2899 25.4402 14.1334Z" fill="currentColor"/>
+                                </svg>
                             </div>
-                            <h2 class="cardanPriceNEW"> от 8 000₽</h2>
                         </div>
-                        <p class="cardanSrok">Срок от 5 дней</p>
+                        <p class="cardanDescry">Одностраничный сайт для быстрых продаж «здесь и сейчас» без лишней информации. Только фокус на покупку или заявку.</p>
+                        <div class="cardanPricerAndSrok">
+                            <div>
+                                <div class="cardanSkidochka">
+                                    <h2 class="cardanPrice" id="oldPrice"> от 10 000₽</h2>
+                                    <p class="skidka">-20%</p>
+                                </div>
+                                <h2 class="cardanPriceNEW"> от 8 000₽</h2>
+                            </div>
+                            <p class="cardanSrok">от 5 дней</p>
+                        </div>
                     </div>
                 </div>
-            </div>
-            
-            <div class="cardan">
-                <div class="cardanContainerImg"><img src="mamka/uslug/corporate.png" alt="" class="cardanImaga"></div>
-                <div class="cardanTxtContent">
-                    <a href="" class="cardanSelfer">
-                        <div class="cardanHoverageSelfer">
-                            <h2 class="cardanGlav">Корпоративный сайт</h2>
-                            <svg width="29" height="29" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg" class="cardanColorPlay">
-                                <path d="M18.3734 14.1334L12.7201 8.48005L12.7201 19.7868L18.3734 14.1334ZM28.2668 14.1334C28.2668 16.0885 27.8956 17.9259 27.1531 19.6455C26.4107 21.365 25.4039 22.8608 24.1328 24.1328C22.8618 25.4048 21.366 26.4116 19.6455 27.1531C17.9249 27.8947 16.0876 28.2659 14.1334 28.2668C12.1792 28.2678 10.3419 27.8965 8.62139 27.1531C6.90088 26.4097 5.40509 25.4029 4.13403 24.1328C2.86296 22.8627 1.85619 21.3669 1.11371 19.6455C0.371238 17.924 0 16.0867 0 14.1334C0 12.1802 0.371238 10.3428 1.11371 8.62139C1.85619 6.89994 2.86296 5.40415 4.13403 4.13402C5.40509 2.8639 6.90088 1.85666 8.62139 1.1123C10.3419 0.367939 12.1792 -0.0028286 14.1334 -1.90735e-06C16.0876 0.00282478 17.9249 0.374063 19.6455 1.11371C21.366 1.85336 22.8618 2.86013 24.1328 4.13402C25.4039 5.40792 26.4111 6.90371 27.1545 8.62139C27.898 10.3391 28.2687 12.1764 28.2668 14.1334ZM25.4402 14.1334C25.4402 10.977 24.3448 8.30339 22.1541 6.11271C19.9635 3.92202 17.2899 2.82668 14.1334 2.82668C10.977 2.82668 8.30339 3.92202 6.11271 6.11271C3.92202 8.30339 2.82668 10.977 2.82668 14.1334C2.82668 17.2899 3.92202 19.9635 6.11271 22.1541C8.30339 24.3448 10.977 25.4402 14.1334 25.4402C17.2899 25.4402 19.9635 24.3448 22.1541 22.1541C24.3448 19.9635 25.4402 17.2899 25.4402 14.1334Z" fill="currentColor"/>
-                            </svg>
+            </a>
+            <a href="" class="cardanCardSelfs">
+                <div class="cardan">
+                    <div class="cardanContainerImg"><img src="mamka/uslug/corporate.webp" alt="" class="cardanImaga"></div>
+                    <div class="cardanTxtContent">
+                        <div href="" class="cardanSelfer">
+                            <div class="cardanHoverageSelfer">
+                                <h2 class="cardanGlav">Корпоративный сайт</h2>
+                                <svg width="29" height="29" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg" class="cardanColorPlay">
+                                    <path d="M18.3734 14.1334L12.7201 8.48005L12.7201 19.7868L18.3734 14.1334ZM28.2668 14.1334C28.2668 16.0885 27.8956 17.9259 27.1531 19.6455C26.4107 21.365 25.4039 22.8608 24.1328 24.1328C22.8618 25.4048 21.366 26.4116 19.6455 27.1531C17.9249 27.8947 16.0876 28.2659 14.1334 28.2668C12.1792 28.2678 10.3419 27.8965 8.62139 27.1531C6.90088 26.4097 5.40509 25.4029 4.13403 24.1328C2.86296 22.8627 1.85619 21.3669 1.11371 19.6455C0.371238 17.924 0 16.0867 0 14.1334C0 12.1802 0.371238 10.3428 1.11371 8.62139C1.85619 6.89994 2.86296 5.40415 4.13403 4.13402C5.40509 2.8639 6.90088 1.85666 8.62139 1.1123C10.3419 0.367939 12.1792 -0.0028286 14.1334 -1.90735e-06C16.0876 0.00282478 17.9249 0.374063 19.6455 1.11371C21.366 1.85336 22.8618 2.86013 24.1328 4.13402C25.4039 5.40792 26.4111 6.90371 27.1545 8.62139C27.898 10.3391 28.2687 12.1764 28.2668 14.1334ZM25.4402 14.1334C25.4402 10.977 24.3448 8.30339 22.1541 6.11271C19.9635 3.92202 17.2899 2.82668 14.1334 2.82668C10.977 2.82668 8.30339 3.92202 6.11271 6.11271C3.92202 8.30339 2.82668 10.977 2.82668 14.1334C2.82668 17.2899 3.92202 19.9635 6.11271 22.1541C8.30339 24.3448 10.977 25.4402 14.1334 25.4402C17.2899 25.4402 19.9635 24.3448 22.1541 22.1541C24.3448 19.9635 25.4402 17.2899 25.4402 14.1334Z" fill="currentColor"/>
+                                </svg>
+                            </div>
                         </div>
-                    </a>
-                    <p class="cardanDescry">Большой портал с разветвленной структурой, блогом и сложными интеграциями для автоматизации крупного бизнеса.</p>
-                    <div class="cardanPricerAndSrok">
-                        <h2 class="cardanPrice"> от 24 000₽</h2>
-                        <p class="cardanSrok">Срок от 7 дней</p>
+                        <p class="cardanDescry">Большой портал с разветвленной структурой, блогом и сложными интеграциями для автоматизации крупного бизнеса.</p>
+                        <div class="cardanPricerAndSrok">
+                            <h2 class="cardanPrice"> от 24 000₽</h2>
+                            <p class="cardanSrok">от 7 дней</p>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="cardan">
-                <div class="cardanContainerImg"><img src="mamka/uslug/inetShopping.png" alt="" class="cardanImaga"></div>
-                <div class="cardanTxtContent">
-                    <a href="" class="cardanSelfer">
-                        <div class="cardanHoverageSelfer">
-                            <h2 class="cardanGlav">Интернет-магазин</h2>
-                            <svg width="29" height="29" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg" class="cardanColorPlay">
-                                <path d="M18.3734 14.1334L12.7201 8.48005L12.7201 19.7868L18.3734 14.1334ZM28.2668 14.1334C28.2668 16.0885 27.8956 17.9259 27.1531 19.6455C26.4107 21.365 25.4039 22.8608 24.1328 24.1328C22.8618 25.4048 21.366 26.4116 19.6455 27.1531C17.9249 27.8947 16.0876 28.2659 14.1334 28.2668C12.1792 28.2678 10.3419 27.8965 8.62139 27.1531C6.90088 26.4097 5.40509 25.4029 4.13403 24.1328C2.86296 22.8627 1.85619 21.3669 1.11371 19.6455C0.371238 17.924 0 16.0867 0 14.1334C0 12.1802 0.371238 10.3428 1.11371 8.62139C1.85619 6.89994 2.86296 5.40415 4.13403 4.13402C5.40509 2.8639 6.90088 1.85666 8.62139 1.1123C10.3419 0.367939 12.1792 -0.0028286 14.1334 -1.90735e-06C16.0876 0.00282478 17.9249 0.374063 19.6455 1.11371C21.366 1.85336 22.8618 2.86013 24.1328 4.13402C25.4039 5.40792 26.4111 6.90371 27.1545 8.62139C27.898 10.3391 28.2687 12.1764 28.2668 14.1334ZM25.4402 14.1334C25.4402 10.977 24.3448 8.30339 22.1541 6.11271C19.9635 3.92202 17.2899 2.82668 14.1334 2.82668C10.977 2.82668 8.30339 3.92202 6.11271 6.11271C3.92202 8.30339 2.82668 10.977 2.82668 14.1334C2.82668 17.2899 3.92202 19.9635 6.11271 22.1541C8.30339 24.3448 10.977 25.4402 14.1334 25.4402C17.2899 25.4402 19.9635 24.3448 22.1541 22.1541C24.3448 19.9635 25.4402 17.2899 25.4402 14.1334Z" fill="currentColor"/>
-                            </svg>
+            </a>
+            <a href="" class="cardanCardSelfs">
+                <div class="cardan">
+                    <div class="cardanContainerImg"><img src="mamka/uslug/inetShopping.webp" alt="" class="cardanImaga"></div>
+                    <div class="cardanTxtContent">
+                        <div href="" class="cardanSelfer">
+                            <div class="cardanHoverageSelfer">
+                                <h2 class="cardanGlav">Интернет-магазин</h2>
+                                <svg width="29" height="29" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg" class="cardanColorPlay">
+                                    <path d="M18.3734 14.1334L12.7201 8.48005L12.7201 19.7868L18.3734 14.1334ZM28.2668 14.1334C28.2668 16.0885 27.8956 17.9259 27.1531 19.6455C26.4107 21.365 25.4039 22.8608 24.1328 24.1328C22.8618 25.4048 21.366 26.4116 19.6455 27.1531C17.9249 27.8947 16.0876 28.2659 14.1334 28.2668C12.1792 28.2678 10.3419 27.8965 8.62139 27.1531C6.90088 26.4097 5.40509 25.4029 4.13403 24.1328C2.86296 22.8627 1.85619 21.3669 1.11371 19.6455C0.371238 17.924 0 16.0867 0 14.1334C0 12.1802 0.371238 10.3428 1.11371 8.62139C1.85619 6.89994 2.86296 5.40415 4.13403 4.13402C5.40509 2.8639 6.90088 1.85666 8.62139 1.1123C10.3419 0.367939 12.1792 -0.0028286 14.1334 -1.90735e-06C16.0876 0.00282478 17.9249 0.374063 19.6455 1.11371C21.366 1.85336 22.8618 2.86013 24.1328 4.13402C25.4039 5.40792 26.4111 6.90371 27.1545 8.62139C27.898 10.3391 28.2687 12.1764 28.2668 14.1334ZM25.4402 14.1334C25.4402 10.977 24.3448 8.30339 22.1541 6.11271C19.9635 3.92202 17.2899 2.82668 14.1334 2.82668C10.977 2.82668 8.30339 3.92202 6.11271 6.11271C3.92202 8.30339 2.82668 10.977 2.82668 14.1334C2.82668 17.2899 3.92202 19.9635 6.11271 22.1541C8.30339 24.3448 10.977 25.4402 14.1334 25.4402C17.2899 25.4402 19.9635 24.3448 22.1541 22.1541C24.3448 19.9635 25.4402 17.2899 25.4402 14.1334Z" fill="currentColor"/>
+                                </svg>
+                            </div>
                         </div>
-                    </a>
-                    <p class="cardanDescry">Создаём  интернет-магазины с удобным каталогом, простой покупкой и онлайн-оплатой, чтобы вашим клиентам было легко выбирать и заказывать товары.</p>
-                    <div class="cardanPricerAndSrok">
-                        <h2 class="cardanPrice"> от 59 000₽</h2>
-                        <p class="cardanSrok">Срок от 10 дней</p>
+                        <p class="cardanDescry">Создаём  интернет-магазины с удобным каталогом, простой покупкой и онлайн-оплатой, чтобы вашим клиентам было легко выбирать и заказывать товары.</p>
+                        <div class="cardanPricerAndSrok">
+                            <h2 class="cardanPrice"> от 59 000₽</h2>
+                            <p class="cardanSrok">от 10 дней</p>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </a>
 
-
-            <div class="cardan">
-                <div class="cardanContainerImg"><img src="mamka/uslug/chatBot.png" alt="" class="cardanImaga"></div>
-                <div class="cardanTxtContent">
-                    <a href="" class="cardanSelfer">
-                        <div class="cardanHoverageSelfer">
-                            <h2 class="cardanGlav">Чат-бот в Telegram</h2>
-                            <svg width="29" height="29" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg" class="cardanColorPlay">
-                                <path d="M18.3734 14.1334L12.7201 8.48005L12.7201 19.7868L18.3734 14.1334ZM28.2668 14.1334C28.2668 16.0885 27.8956 17.9259 27.1531 19.6455C26.4107 21.365 25.4039 22.8608 24.1328 24.1328C22.8618 25.4048 21.366 26.4116 19.6455 27.1531C17.9249 27.8947 16.0876 28.2659 14.1334 28.2668C12.1792 28.2678 10.3419 27.8965 8.62139 27.1531C6.90088 26.4097 5.40509 25.4029 4.13403 24.1328C2.86296 22.8627 1.85619 21.3669 1.11371 19.6455C0.371238 17.924 0 16.0867 0 14.1334C0 12.1802 0.371238 10.3428 1.11371 8.62139C1.85619 6.89994 2.86296 5.40415 4.13403 4.13402C5.40509 2.8639 6.90088 1.85666 8.62139 1.1123C10.3419 0.367939 12.1792 -0.0028286 14.1334 -1.90735e-06C16.0876 0.00282478 17.9249 0.374063 19.6455 1.11371C21.366 1.85336 22.8618 2.86013 24.1328 4.13402C25.4039 5.40792 26.4111 6.90371 27.1545 8.62139C27.898 10.3391 28.2687 12.1764 28.2668 14.1334ZM25.4402 14.1334C25.4402 10.977 24.3448 8.30339 22.1541 6.11271C19.9635 3.92202 17.2899 2.82668 14.1334 2.82668C10.977 2.82668 8.30339 3.92202 6.11271 6.11271C3.92202 8.30339 2.82668 10.977 2.82668 14.1334C2.82668 17.2899 3.92202 19.9635 6.11271 22.1541C8.30339 24.3448 10.977 25.4402 14.1334 25.4402C17.2899 25.4402 19.9635 24.3448 22.1541 22.1541C24.3448 19.9635 25.4402 17.2899 25.4402 14.1334Z" fill="currentColor"/>
-                            </svg>
+            <a href="" class="cardanCardSelfs">
+                <div class="cardan">
+                    <div class="cardanContainerImg"><img src="mamka/uslug/chatBot.webp" alt="" class="cardanImaga"></div>
+                    <div class="cardanTxtContent">
+                        <div href="" class="cardanSelfer">
+                            <div class="cardanHoverageSelfer">
+                                <h2 class="cardanGlav">Чат-бот в Telegram</h2>
+                                <svg width="29" height="29" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg" class="cardanColorPlay">
+                                    <path d="M18.3734 14.1334L12.7201 8.48005L12.7201 19.7868L18.3734 14.1334ZM28.2668 14.1334C28.2668 16.0885 27.8956 17.9259 27.1531 19.6455C26.4107 21.365 25.4039 22.8608 24.1328 24.1328C22.8618 25.4048 21.366 26.4116 19.6455 27.1531C17.9249 27.8947 16.0876 28.2659 14.1334 28.2668C12.1792 28.2678 10.3419 27.8965 8.62139 27.1531C6.90088 26.4097 5.40509 25.4029 4.13403 24.1328C2.86296 22.8627 1.85619 21.3669 1.11371 19.6455C0.371238 17.924 0 16.0867 0 14.1334C0 12.1802 0.371238 10.3428 1.11371 8.62139C1.85619 6.89994 2.86296 5.40415 4.13403 4.13402C5.40509 2.8639 6.90088 1.85666 8.62139 1.1123C10.3419 0.367939 12.1792 -0.0028286 14.1334 -1.90735e-06C16.0876 0.00282478 17.9249 0.374063 19.6455 1.11371C21.366 1.85336 22.8618 2.86013 24.1328 4.13402C25.4039 5.40792 26.4111 6.90371 27.1545 8.62139C27.898 10.3391 28.2687 12.1764 28.2668 14.1334ZM25.4402 14.1334C25.4402 10.977 24.3448 8.30339 22.1541 6.11271C19.9635 3.92202 17.2899 2.82668 14.1334 2.82668C10.977 2.82668 8.30339 3.92202 6.11271 6.11271C3.92202 8.30339 2.82668 10.977 2.82668 14.1334C2.82668 17.2899 3.92202 19.9635 6.11271 22.1541C8.30339 24.3448 10.977 25.4402 14.1334 25.4402C17.2899 25.4402 19.9635 24.3448 22.1541 22.1541C24.3448 19.9635 25.4402 17.2899 25.4402 14.1334Z" fill="currentColor"/>
+                                </svg>
+                            </div>
                         </div>
-                    </a>
-                    <p class="cardanDescry">Telegram-бот — это автоматизированный помощник для общения с клиентами, приёма заявок, продаж и выполнения задач 24/7.</p>
-                    <div class="cardanPricerAndSrok">
-                        <h2 class="cardanPrice"> от 6 000₽</h2>
-                        <p class="cardanSrok">Срок от 3 дней</p>
+                        <p class="cardanDescry">Telegram-бот — это автоматизированный помощник для общения с клиентами, приёма заявок, продаж и выполнения задач 24/7.</p>
+                        <div class="cardanPricerAndSrok">
+                            <h2 class="cardanPrice"> от 6 000₽</h2>
+                            <p class="cardanSrok">от 3 дней</p>
+                        </div>
                     </div>
                 </div>
-            </div>
-            
-            <div class="cardan">
-                <div class="cardanContainerImg"><img src="mamka/uslug/seo.png" alt="" class="cardanImaga"></div>
-                <div class="cardanTxtContent">
-                    <a href="" class="cardanSelfer">
-                        <div class="cardanHoverageSelfer">
-                            <h2 class="cardanGlav">SEO - продвижение</h2>
-                            <svg width="29" height="29" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg" class="cardanColorPlay">
-                                <path d="M18.3734 14.1334L12.7201 8.48005L12.7201 19.7868L18.3734 14.1334ZM28.2668 14.1334C28.2668 16.0885 27.8956 17.9259 27.1531 19.6455C26.4107 21.365 25.4039 22.8608 24.1328 24.1328C22.8618 25.4048 21.366 26.4116 19.6455 27.1531C17.9249 27.8947 16.0876 28.2659 14.1334 28.2668C12.1792 28.2678 10.3419 27.8965 8.62139 27.1531C6.90088 26.4097 5.40509 25.4029 4.13403 24.1328C2.86296 22.8627 1.85619 21.3669 1.11371 19.6455C0.371238 17.924 0 16.0867 0 14.1334C0 12.1802 0.371238 10.3428 1.11371 8.62139C1.85619 6.89994 2.86296 5.40415 4.13403 4.13402C5.40509 2.8639 6.90088 1.85666 8.62139 1.1123C10.3419 0.367939 12.1792 -0.0028286 14.1334 -1.90735e-06C16.0876 0.00282478 17.9249 0.374063 19.6455 1.11371C21.366 1.85336 22.8618 2.86013 24.1328 4.13402C25.4039 5.40792 26.4111 6.90371 27.1545 8.62139C27.898 10.3391 28.2687 12.1764 28.2668 14.1334ZM25.4402 14.1334C25.4402 10.977 24.3448 8.30339 22.1541 6.11271C19.9635 3.92202 17.2899 2.82668 14.1334 2.82668C10.977 2.82668 8.30339 3.92202 6.11271 6.11271C3.92202 8.30339 2.82668 10.977 2.82668 14.1334C2.82668 17.2899 3.92202 19.9635 6.11271 22.1541C8.30339 24.3448 10.977 25.4402 14.1334 25.4402C17.2899 25.4402 19.9635 24.3448 22.1541 22.1541C24.3448 19.9635 25.4402 17.2899 25.4402 14.1334Z" fill="currentColor"/>
-                            </svg>
+            </a>
+            <a href="" class="cardanCardSelfs">
+                <div class="cardan">
+                    <div class="cardanContainerImg"><img src="mamka/uslug/seo.webp" alt="" class="cardanImaga"></div>
+                    <div class="cardanTxtContent">
+                        <div href="" class="cardanSelfer">
+                            <div class="cardanHoverageSelfer">
+                                <h2 class="cardanGlav">SEO - продвижение</h2>
+                                <svg width="29" height="29" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg" class="cardanColorPlay">
+                                    <path d="M18.3734 14.1334L12.7201 8.48005L12.7201 19.7868L18.3734 14.1334ZM28.2668 14.1334C28.2668 16.0885 27.8956 17.9259 27.1531 19.6455C26.4107 21.365 25.4039 22.8608 24.1328 24.1328C22.8618 25.4048 21.366 26.4116 19.6455 27.1531C17.9249 27.8947 16.0876 28.2659 14.1334 28.2668C12.1792 28.2678 10.3419 27.8965 8.62139 27.1531C6.90088 26.4097 5.40509 25.4029 4.13403 24.1328C2.86296 22.8627 1.85619 21.3669 1.11371 19.6455C0.371238 17.924 0 16.0867 0 14.1334C0 12.1802 0.371238 10.3428 1.11371 8.62139C1.85619 6.89994 2.86296 5.40415 4.13403 4.13402C5.40509 2.8639 6.90088 1.85666 8.62139 1.1123C10.3419 0.367939 12.1792 -0.0028286 14.1334 -1.90735e-06C16.0876 0.00282478 17.9249 0.374063 19.6455 1.11371C21.366 1.85336 22.8618 2.86013 24.1328 4.13402C25.4039 5.40792 26.4111 6.90371 27.1545 8.62139C27.898 10.3391 28.2687 12.1764 28.2668 14.1334ZM25.4402 14.1334C25.4402 10.977 24.3448 8.30339 22.1541 6.11271C19.9635 3.92202 17.2899 2.82668 14.1334 2.82668C10.977 2.82668 8.30339 3.92202 6.11271 6.11271C3.92202 8.30339 2.82668 10.977 2.82668 14.1334C2.82668 17.2899 3.92202 19.9635 6.11271 22.1541C8.30339 24.3448 10.977 25.4402 14.1334 25.4402C17.2899 25.4402 19.9635 24.3448 22.1541 22.1541C24.3448 19.9635 25.4402 17.2899 25.4402 14.1334Z" fill="currentColor"/>
+                                </svg>
+                            </div>
                         </div>
-                    </a>
-                    <p class="cardanDescry">Seo-продвижение помогает вашему сайту стать заметнее в поиске Яндекса и Google , а также привлекать целевых посетителей и превращать их в клиентов.</p>
-                    <div class="cardanPricerAndSrok">
-                        <h2 class="cardanPrice"> от 9 000₽</h2>
-                        <p class="cardanSrok">Срок от 2 месяцев</p>
+                        <p class="cardanDescry">Seo-продвижение помогает вашему сайту стать заметнее в поиске Яндекса и Google , а также привлекать целевых посетителей и превращать их в клиентов.</p>
+                        <div class="cardanPricerAndSrok">
+                            <h2 class="cardanPrice"> от 9 000₽</h2>
+                            <p class="cardanSrok">от 2 месяцев</p>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="cardan">
-                <div class="cardanContainerImg"><img src="mamka/uslug/3DSite.png" alt="" class="cardanImaga"></div>
-                <div class="cardanTxtContent">
-                    <a href="" class="cardanSelfer">
-                        <div class="cardanHoverageSelfer">
-                            <h2 class="cardanGlav">Сайт c  3D -графикой</h2>
-                            <svg width="29" height="29" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg" class="cardanColorPlay">
-                                <path d="M18.3734 14.1334L12.7201 8.48005L12.7201 19.7868L18.3734 14.1334ZM28.2668 14.1334C28.2668 16.0885 27.8956 17.9259 27.1531 19.6455C26.4107 21.365 25.4039 22.8608 24.1328 24.1328C22.8618 25.4048 21.366 26.4116 19.6455 27.1531C17.9249 27.8947 16.0876 28.2659 14.1334 28.2668C12.1792 28.2678 10.3419 27.8965 8.62139 27.1531C6.90088 26.4097 5.40509 25.4029 4.13403 24.1328C2.86296 22.8627 1.85619 21.3669 1.11371 19.6455C0.371238 17.924 0 16.0867 0 14.1334C0 12.1802 0.371238 10.3428 1.11371 8.62139C1.85619 6.89994 2.86296 5.40415 4.13403 4.13402C5.40509 2.8639 6.90088 1.85666 8.62139 1.1123C10.3419 0.367939 12.1792 -0.0028286 14.1334 -1.90735e-06C16.0876 0.00282478 17.9249 0.374063 19.6455 1.11371C21.366 1.85336 22.8618 2.86013 24.1328 4.13402C25.4039 5.40792 26.4111 6.90371 27.1545 8.62139C27.898 10.3391 28.2687 12.1764 28.2668 14.1334ZM25.4402 14.1334C25.4402 10.977 24.3448 8.30339 22.1541 6.11271C19.9635 3.92202 17.2899 2.82668 14.1334 2.82668C10.977 2.82668 8.30339 3.92202 6.11271 6.11271C3.92202 8.30339 2.82668 10.977 2.82668 14.1334C2.82668 17.2899 3.92202 19.9635 6.11271 22.1541C8.30339 24.3448 10.977 25.4402 14.1334 25.4402C17.2899 25.4402 19.9635 24.3448 22.1541 22.1541C24.3448 19.9635 25.4402 17.2899 25.4402 14.1334Z" fill="currentColor"/>
-                            </svg>
+            </a>
+            <a href="" class="cardanCardSelfs">
+                <div class="cardan">
+                    <div class="cardanContainerImg"><img src="mamka/uslug/3DSite.webp" alt="" class="cardanImaga"></div>
+                    <div class="cardanTxtContent">
+                        <div href="" class="cardanSelfer">
+                            <div class="cardanHoverageSelfer">
+                                <h2 class="cardanGlav">Сайт c  3D -графикой</h2>
+                                <svg width="29" height="29" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg" class="cardanColorPlay">
+                                    <path d="M18.3734 14.1334L12.7201 8.48005L12.7201 19.7868L18.3734 14.1334ZM28.2668 14.1334C28.2668 16.0885 27.8956 17.9259 27.1531 19.6455C26.4107 21.365 25.4039 22.8608 24.1328 24.1328C22.8618 25.4048 21.366 26.4116 19.6455 27.1531C17.9249 27.8947 16.0876 28.2659 14.1334 28.2668C12.1792 28.2678 10.3419 27.8965 8.62139 27.1531C6.90088 26.4097 5.40509 25.4029 4.13403 24.1328C2.86296 22.8627 1.85619 21.3669 1.11371 19.6455C0.371238 17.924 0 16.0867 0 14.1334C0 12.1802 0.371238 10.3428 1.11371 8.62139C1.85619 6.89994 2.86296 5.40415 4.13403 4.13402C5.40509 2.8639 6.90088 1.85666 8.62139 1.1123C10.3419 0.367939 12.1792 -0.0028286 14.1334 -1.90735e-06C16.0876 0.00282478 17.9249 0.374063 19.6455 1.11371C21.366 1.85336 22.8618 2.86013 24.1328 4.13402C25.4039 5.40792 26.4111 6.90371 27.1545 8.62139C27.898 10.3391 28.2687 12.1764 28.2668 14.1334ZM25.4402 14.1334C25.4402 10.977 24.3448 8.30339 22.1541 6.11271C19.9635 3.92202 17.2899 2.82668 14.1334 2.82668C10.977 2.82668 8.30339 3.92202 6.11271 6.11271C3.92202 8.30339 2.82668 10.977 2.82668 14.1334C2.82668 17.2899 3.92202 19.9635 6.11271 22.1541C8.30339 24.3448 10.977 25.4402 14.1334 25.4402C17.2899 25.4402 19.9635 24.3448 22.1541 22.1541C24.3448 19.9635 25.4402 17.2899 25.4402 14.1334Z" fill="currentColor"/>
+                                </svg>
+                            </div>
                         </div>
-                    </a>
-                    <p class="cardanDescry">Современные сайты с 3D-объектами, интерактивными элементами и плавными анимациями, которые привлекают внимание и выделяют ваш бизнес.</p>
-                    <div class="cardanPricerAndSrok">
-                        <h2 class="cardanPrice"> от 29 000₽</h2>
-                        <p class="cardanSrok">Срок от 10 дней</p>
+                        <p class="cardanDescry">Современные сайты с 3D-объектами, интерактивными элементами и плавными анимациями, которые привлекают внимание и выделяют ваш бизнес.</p>
+                        <div class="cardanPricerAndSrok">
+                            <h2 class="cardanPrice"> от 29 000₽</h2>
+                            <p class="cardanSrok">от 10 дней</p>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </a>
 
 
 
@@ -360,7 +400,8 @@
         </div>
     </div>
 
-    <div class="contentCalculator">
+
+    <!-- <div class="contentCalculator">
         <div class="textCalc">
             <h2 style="color: #0E8D9B; font-size: 30px; font-weight: 700;">КАЛЬКУЛЯТОР</h2>
             <p style="color: #00172C; font-size: 40px; font-weight: 800;">Узнайте примерную стоимость сайта</p>
@@ -399,15 +440,74 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> -->
+    <div class="contentCalculator">
+        <div class="textCalc">
+            <h2>КАЛЬКУЛЯТОР</h2>
+            <p class="prStoim">Узнайте примерную стоимость сайта</p>
+            <hr class="her">
+            <p class="opiskaka">Рассчитайте стоимость разработки сайта за пару кликов. Выберите нужные параметры и получите предварительную оценку проекта.</p>
+            <p class="basePricec">В базовую цену уже входит:</p>
+            <div class="danCar">
+                <div class="dancarCarCar">Базовый дизайн</div>
+                <div class="dancarCarCar">Мобильная версия</div>
+                <div class="dancarCarCar">базовая seo-оптимизация</div>
+                <div class="dancarCarCar">Полный запуск</div>
+            </div>
+        </div>
+
+        <div class="interactiveCalc">
+            <div class="calculator" >
+                <div class="steps-viewport">
+                    <div class="steps-track" id="stepsTrack">
+
+                        <!-- Шаг 1 -->
+                        <div class="step visible" data-step="1">
+                            <h2><span class="step-num">1</span> Какой сайт вам нужен?</h2>
+                            <div class="grid" id="base-types"></div>
+                        </div>
+
+                        <!-- Шаг 2 -->
+                        <div class="step" data-step="2">
+                            <h2><span class="step-num">2</span> Дополнительные возможности</h2>
+                            <div class="grid" id="extras"></div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="navigationButtons">
+                    <button id="btnBack" class="btn btn-back" disabled>←</button>
+                    <button id="btnNext" class="btn btn-next" disabled>Далее</button>
+                </div>
+
+                <!-- Нижняя панель -->
+                <div class="bottom-bar">
+                    <div class="total-info">
+                        <span style="font-size: 12px;">Ориентировочная стоимость:</span>
+                        <div class="priceBrother">
+                            <div class="price">≈</div>
+                            <span id="cena">0</span>
+                            <div class="price">₽</div>
+                        </div>
+                        <span style="font-size: 12px;">Финальная цена после обсуждения</span>
+                    </div>
+                    <div class="buttons">
+                        <button id="btnTelegram" class="btn btn-telegram">Написать в Telegram</button>
+                        <button id="btnCall" class="btn btn-call">Позвонить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
     <div class="podval">
         <div class="aboutStudios">
-            <h2 class="abatash">О  СТУДИИ</h2>
+            <h2 class="abatash">О СТУДИИ</h2>
             <div class="aboutus">
                 <div class="textContentAbout">
                     <div class="weeFlex">
-                        <h2 style="color: white;">Мы -</h2>
-                        <h2 id="twoTXT">Disite Studio</h2>
+                        <h2 id="onTXT">Мы -</h2>
+                        <h2 id="twTXT">Disite Studio</h2>
                     </div>
                     <p class="aboutPtext">Небольшая студия, которая создаёт современные сайты, разрабатывает Telegram-ботов и внедряем цифровые решения. Объединяем дизайн, технологии и индивидуальный подход, чтобы воплощать идеи в работающие продукты.</p>
                     
@@ -415,7 +515,7 @@
                     <div class="threeCardAbout">
                         <div class="leftCardAbout">
                             <div class="cardAboutWeeFlex">
-                                <img src="mamka/notPay.png" alt="">
+                                <img src="mamka/notPay.webp" alt="">
                                 <div>
                                     <h2>Без предоплаты</h2>
                                     <p>Оплата после согласования и выполнения работ.</p>
@@ -423,7 +523,7 @@
                             </div>
 
                             <div class="cardAboutWeeFlex">
-                                <img src="mamka/cleanCodee.png" alt="">
+                                <img src="mamka/cleanCodee.webp" alt="">
                                 <div>
                                     <h2>Чистый код</h2>
                                     <p>Разрабатываем сайты без шаблонных конструкторов.</p>
@@ -432,7 +532,34 @@
                         </div>
                         <div class="rightCardAbout">
                             <div class="cardAboutWeeNoFLEXER">
-                                <img src="mamka/individual.png" alt="">
+                                <img src="mamka/individual.webp" alt="">
+                                <h2>Индивидуальный подход</h2>
+                                <p>Решения под задачи и цели вашего бизнеса.</p>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <div id="onlyPhone">
+                        <div class="cardAboutWeeFlexPhone">
+                            <img src="mamka/notPay.webp" alt="">
+                            <div>
+                                <h2>Без предоплаты</h2>
+                                <p>Оплата после согласования и выполнения работ.</p>
+                            </div>
+                        </div>
+
+                        <div class="cardAboutWeeFlexPhone">
+                            <img src="mamka/cleanCodee.webp" alt="">
+                            <div>
+                                <h2>Чистый код</h2>
+                                <p>Разрабатываем сайты без шаблонных конструкторов.</p>
+                            </div>
+                        </div>
+                        <div class="cardAboutWeeFlexPhone">
+                            <img src="mamka/individual.webp" alt="">
+                            <div>
                                 <h2>Индивидуальный подход</h2>
                                 <p>Решения под задачи и цели вашего бизнеса.</p>
                             </div>
@@ -441,18 +568,18 @@
 
                     <a href="" class="selfAbout">
                         <p>Подробнее о студии</p>
-                        <img src="mamka/selfsStrela.png" alt="">
+                        <img src="mamka/selfsStrela.webp" alt="">
                     </a>
 
                 </div>
-                <div class="imageContentAbout">
-                    <img src="mamka/abotMee.png" alt="">
+                <div class="imageContentAbout" id="hide">
+                    <img src="mamka/abotMee.webp" alt="">
                 </div>
             </div>
 
 
+            
             <h2 class="faQ">Частые вопросы</h2>
-
             <div class="vopr">
                 <div class="voprContent">
                     <div class="cardVopr">
@@ -460,8 +587,6 @@
                         <p class="txtVoprCard">Сайт не может существовать сам по себе. Даже если при запуске вы получили домен или
                             хостинг в подарок, через время их нужно будет продлевать:
                         </p>
-
-
                         <div class="spiska">
                             <div class="sphereLI"></div>
                             <p>Домен (имя сайта): Аренда адреса в сети (например, vash-biznes.ru). Стоит от 200 рублей в год.</p>
@@ -568,15 +693,15 @@
                     <br>
                     <div class="telephonia">
                         <h2>Прием звонков с 15:00 - 22:00</h2>
-                        <a href="">+7(918)-139-40-77</a>
+                        <a href="">+7(988)-189-28-38</a>
                     </div>
-                    <div>
-                        <div style="display: flex; gap:10px;" class="btn">
+                    <div class="buttonColumns">
+                        <div style="display: flex; gap:10px;" class="bts">
                             <a href="https://vk.ru/club239700307" class="blue"><img src="mamka/icons/vkIcon.webp" alt="иконка вк" width="50px"></a>
                             <a href="https://t.me/zakazati_sait" class="blueW"><img src="mamka/icons/tgIcon.webp" alt="иконка телеграм" width="50px"></a>
                             <a href="https://dzen.ru/disite_studio?share_to=link" class="black"><img src="mamka/icons/whatsAppIcon.webp" alt="иконка вацап" width="50px"></a>
                         </div>
-                        <div style="display: flex; gap:10px;" class="btn">
+                        <div style="display: flex; gap:10px;" class="bts">
                             <a href="https://github.com/DmitryUDay" class="black"><img src="mamka/icons/githubIcon.webp" alt="иконка гитхаб" width="50px"></a>
                             <a href="404.html" class="red"><img src="mamka/icons/youtubeIcon.webp" alt="иконка ютюб" width="50px"></a>
                             <a href="404.html" class="black"><img src="mamka/icons/tiktokIcon.webp" alt="иконка тикток" width="50px"></a>
@@ -588,8 +713,8 @@
             <hr>
             <br>
             <div class="bottomByDeveloop">
-                <p >© 2026 Disite Studio. Все права защищены.</p>
                 <a href="https://dmitryuday.github.io/UDay/">Проект UDay Develoop</a>
+                <p >© 2026 Disite Studio. Все права защищены.</p>
             </div>
 
         </footer>
@@ -620,3 +745,18 @@
 <script src="js/calculator.js"></script>
 
 <script src="js/videVersee.js"></script>
+
+
+<script>
+    const burger = document.getElementById('burger');
+    const menu = document.getElementById('menu');
+    const overlay = document.getElementById('overlay');
+
+    const toggle = () => {
+    menu.classList.toggle('open');
+    overlay.classList.toggle('active');
+    };
+
+    burger.addEventListener('click', toggle);
+    overlay.addEventListener('click', toggle);
+</script>

@@ -18,7 +18,7 @@ function go(i){
     c.classList.remove('on');
     if(k===i){ void c.offsetWidth; c.classList.add('on'); }
   });
-  tag.textContent='Шаг '+(i+1)+' из 5';
+  // tag.textContent='Шаг '+(i+1)+' из 5';
   if(playing) t=setTimeout(function(){ go((cur+1)%5); },6000);
 }
 

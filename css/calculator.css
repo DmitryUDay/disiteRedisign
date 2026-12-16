@@ -1,161 +1,568 @@
+/* ============================================================
+   БАЗОВЫЕ СТИЛИ (десктоп + общие)
+   ============================================================ */
 
-
-.calculator h2{
-    color: white;
-    margin: 20px 0;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
 }
+
+/* ── Контейнер калькулятора ── */
 .calculator {
-    width: 100%;
-    max-width: 800px;
-    background: linear-gradient(180.8deg, #001B32 10%, #19E2EA 383%);
-
-    border-radius: 20px;
-    padding: 30px;
-    border: 1px solid #1e3a5f;
+  width: 100%;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #011B32 0%, #043A4E 100%);
+  border-radius: 20px;
+  padding: 30px;
+  border: 1px solid #1e3a5f;
 }
 
-h2:first-child {
-    margin-top: 0;
+.calculator h2 {
+  color: #fff;
+  margin: 20px 0;
+  font-size: 20px;
 }
 
+.calculator h2:first-child {
+  margin-top: 0;
+}
+
+/* ── Сетки карточек ── */
 .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 15px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 15px;
 }
 
-#extras, #base-types{
-    width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    height: 300px;
+/* Убираем жёсткую высоту и flex-центрирование, которые ломали раскладку */
+#extras,
+#base-types {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 15px;
+  height: auto;
 }
 
+/* ── Карточка (общая) ── */
 .card {
-    width: 40%;
-    background-color: #0b182c;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    border-radius: 16px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-    animation-timing-function: ease-out;
-    animation-duration: 300ms;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 10px;
-
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 16px;
+  background-color: #0b182c;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+  user-select: none;
 }
 
 .card:hover {
-    border-color: #00d2ff;
+  border-color: #00d2ff;
 }
 
 .card.active {
-    border-color: #00d2ff;
-    box-shadow: 0 0 0 1px #00d2ff inset;
-    background-color: #132a4d;
-
+  border-color: #00d2ff;
+  box-shadow: 0 0 0 1px #00d2ff inset;
+  background-color: #132a4d;
 }
 
 .card-title {
-    font-weight: 600;
-    width: 70%;
-    font-size: 16px;
-    margin-bottom: 4px;
-    color: #ffffff;
+  width: 100%;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 4px;
+  padding-right: 28px;
 }
 
 .card-desc {
-    font-size: 12px;
-    color: #8892b0;
-    margin-bottom: 10px;
-    line-height: 1.3;
+  font-size: 12px;
+  color: #8892b0;
+  line-height: 1.3;
+  margin-bottom: 10px;
 }
 
 .card-price {
-    font-size: 14px;
-    font-weight: bold;
-    color: #00d2ff;
+  font-size: 14px;
+  font-weight: 700;
+  color: #00d2ff;
 }
 
 .total-box {
-    margin-top: 30px;
-    background-color: #0a1526;
-    border-radius: 15px;
-    padding: 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
+  margin-top: 30px;
+  background-color: #0a1526;
+  border-radius: 15px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
 }
 
+.total-info {
+    width: 50%;
+}
 .total-info span {
-    font-size: 14px;
-    color: #8892b0;
+  color: #8892b0;
+}
+
+.priceBrother {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-top: 5px;
 }
 
 .price {
-    font-size: 32px;
-    font-weight: bold;
-    color: #00d2ff;
-    margin-top: 5px;
-    align-items: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: #00d2ff;
 }
 
-#cena{
-    color: #00d2ff;
-    font-size: 32px;
-    font-weight: bold;
-    margin-top: 5px;
-    align-items: center;
-}
-
-
-
-.priceBrother{
-    align-items: center;
-    display: flex;
-    gap: 5px;
+#cena {
+  font-size: 32px;
+  font-weight: 700;
+  color: #00d2ff;
 }
 
 .buttons {
-    display: flex;
-    gap: 10px;
+  display: flex;
+  width: 100%;
+  gap: 10px;
 }
 
 #btsCalc {
-    padding: 12px 20px;
-    border: none;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: opacity 0.2s;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
 }
 
 #btsCalc:hover {
-    opacity: 0.9;
+  opacity: 0.9;
 }
 
 .btn-telegram {
-    background-color: #00d2ff;
-    color: #000;
+  background-color: #00d2ff;
+  color: #000;
+  
 }
 
 .btn-call {
-    background-color: #1e3a5f;
-    color: #fff;
+  background-color: #1e3a5f;
+  color: #fff;
 }
 
+
+.bottom-bar{
+    background: #00000069;
+    margin-top: 20px;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+}
+
+
+.btn {
+    flex: 1 1 0;
+    border: none;
+    border-radius: 14px;
+    padding: 14px 12px;
+    height: fit-content;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+#btnBack, #btnNext{
+    display: none;
+}
+
+
+
+
+
+
+
+
+
+/* ============================================================
+   МОБИЛЬНАЯ ВЕРСИЯ (≤ 600px)
+   ============================================================ */
+
 @media (max-width: 600px) {
-    .total-box {
-        flex-direction: column;
-        align-items: flex-start;
+
+    #btnBack, #btnNext{
+        display: block;
     }
+
+
+    .navigationButtons{
+        display: flex;
+        margin-top: 20px;
+        gap: 20px;
+    }
+
+
+
+  .contentCalculator {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+      padding: 10px;
+      width: 100vw;
+    }
+
+
+    .textCalc{
+        width: 100%;
+        padding-right: 60px;
+    }
+
+
+    /* ── Шапка (текстовая часть) ── */
+    .textCalc {
+      padding: 24px 20px 0;
+      background: #fff;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+      z-index: 2;
+    }
+
+    .textCalc h2 {
+      color: #0E8D9B;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .textCalc p:first-of-type {
+      color: #00172C;
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-top: 8px;
+    }
+
+    .textCalc hr {
+      background: #001426;
+      height: 4px;
+      border: none;
+      margin: 16px 0;
+      width: 60px;
+      border-radius: 2px;
+    }
+
+    .textCalc p:nth-of-type(2) {
+      color: #707070;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .textCalc p:nth-of-type(3) {
+      font-size: 14px;
+      color: #707070;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .danCar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .dancarCarCar {
+      background: #eef6f7;
+      color: #0E8D9B;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    /* ── Интерактивная часть ── */
+    .interactiveCalc {
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+
+    .calculator {
+      flex: 1;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Слайдер с двумя шагами */
+    .steps-viewport {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .steps-track {
+      display: flex;
+      width: 200%;
+      height: 500px;
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
+
+    .step {
+      width: 50%;
+      height: 100%;
+      overflow-y: auto;
+      padding: 20px 20px 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .step h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step h2 .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #0E8D9B;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card {
+      background: #fff;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      position: relative;
+      user-select: none;
+    }
+
+    .card.active {
+      border-color: #0E8D9B;
+      background: #f0fafb;
+      box-shadow: 0 0 0 3px rgba(14,141,155,0.12);
+    }
+
+    .card.active::after {
+      content: '✓';
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      width: 22px;
+      height: 22px;
+      background: #0E8D9B;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #00172C;
+      margin-bottom: 4px;
+      padding-right: 28px;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: #707070;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .card-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0E8D9B;
+    }
+
+    .bottom-bar {
+        margin-top: 20px;
+        padding: 10px;
+        flex-direction: column;
+    }
+
+    .total-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .total-info > span {
+      font-size: 14px;
+      font-weight: 600;
+      color: #707070;
+    }
+
+    .priceBrother {
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+      color: #00172C;
+    }
+
+    .priceBrother .price {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0E8D9B;
+    }
+
+    .priceBrother #cena {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0E8D9B;
+      line-height: 1;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .btn {
+        height: 48px;           /* одинаковая высота */
+        box-sizing: border-box; /* чтобы padding/border не увеличивали высоту */
+        display: flex;
+        align-items: center;    /* текст по центру по вертикали */
+        justify-content: center;
+        padding: 0 16px;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .btn-back {
+      background: #eef1f5;
+      color: #00172C;
+      flex: 0 0 auto;
+      min-width: 56px;
+      padding: 14px 18px;
+      font-size: 18px;
+    }
+
+    .btn-next {
+      background: #0E8D9B;
+      color: #fff;
+    }
+
+    .btn-next:disabled {
+      background: #b0d4d7;
+    }
+
+    .btn-telegram {
+      background: #0E8D9B;
+      color: #fff;
+      display: none;
+    }
+
+    .btn-call {
+      background: #00172C;
+      color: #fff;
+      display: none;
+    }
+
+    .btn-telegram, .btn-call{
+        display: block;
+    }
+
+    /* ── Анимация появления карточек ── */
+    .step .card {
+      opacity: 0;
+      transform: translateX(30px);
+      animation: cardIn 0.35s ease forwards;
+    }
+
+    .step .card:nth-child(1) { animation-delay: 0.02s; }
+    .step .card:nth-child(2) { animation-delay: 0.06s; }
+    .step .card:nth-child(3) { animation-delay: 0.10s; }
+    .step .card:nth-child(4) { animation-delay: 0.14s; }
+    .step .card:nth-child(5) { animation-delay: 0.18s; }
+    .step .card:nth-child(6) { animation-delay: 0.22s; }
+
+    @keyframes cardIn {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Скрываем второй шаг до активации, чтобы анимация проигрывалась заново */
+    .step[data-step="2"]:not(.visible) .card {
+      animation: none;
+      opacity: 0;
+      transform: translateX(30px);
+    }
+    
+
+
+
+    
+
+
+
 }

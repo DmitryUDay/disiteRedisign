@@ -7,6 +7,9 @@
     overflow-x: hidden;
 }
 
+#mobileNavi{
+    display: none;
+}
 
 .mediaBanner{
     display: flex;
@@ -62,7 +65,7 @@
     align-items: center;
     justify-content: space-between;
     box-sizing: border-box;
-    margin: 50px 20px;
+    margin: 20px;
     border-radius: 20px;
 
 }
@@ -133,4 +136,108 @@
 * {
   scrollbar-width: thin;
   scrollbar-color: #19E2EA #002d5e;
+}
+
+
+
+
+
+
+.burger {
+  width:40px;
+  height:40px;
+  border:none;
+  background: none;
+  border-radius:6px;
+  cursor:pointer;
+  z-index:1001;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:5px;
+}
+.burger span {
+  width:30px;
+  height:4px;
+  border-radius: 10px;
+  background:#fff;
+  transition: transform .3s, opacity .3s;
+}
+
+.menu {
+  position:fixed;
+  top:0;
+  left:0;
+  width:260px;
+  height:100%;
+  background:#222;
+  color:#fff;
+  padding:80px 20px 20px;
+  transform:translateX(-100%);
+  transition:transform .35s ease;
+  z-index:1000;
+}
+.menu.open { transform:translateX(0); }
+.menu a {
+  display:block; color:#fff; text-decoration:none;
+  padding:12px 0; font-size:18px;
+  border-bottom:1px solid #333;
+}
+
+.overlay {
+  position:fixed; inset:0;
+  background:rgba(0,0,0,.5);
+  opacity:0; visibility:hidden;
+  transition:opacity .35s;
+  z-index:999;
+}
+.overlay.active { opacity:1; visibility:visible; }
+
+
+
+@media (max-width: 768px) {
+    #pcNavi{
+        display: none;
+    }
+    #mobileNavi{
+        display: block;
+    }
+
+    .naviBar{
+        z-index: 100;
+        width: 90%;
+        padding: 10px 20px;
+        justify-content: space-between;
+        border-radius: 20px;
+        border-radius: 50px;
+    }
+
+    .logoSlogan{
+        font-size: 30px;
+        font-weight: 700;
+        color: white;
+    }
+
+    .naviBar img{
+        width: 50px;
+    }
+
+    .btnS{
+        font-size: 15px;
+        padding: 5px;
+    }
+
+    .burger {
+        width:50px;
+        height:50px;
+        border-radius: 50px;
+        background-color: white;
+    }
+
+    .burger span {
+        background: #001B32;
+    }
+
+
 }
